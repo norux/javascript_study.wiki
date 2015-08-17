@@ -180,3 +180,119 @@ console.log(objB == objC );//(출력값) true
 
 ## 프로토타입
 자바스크립트의 모든 객체는 자신의 부모 역할을 하는 객체와 연결되어 있다. 그리고 이것은 마치 객체지향의 싱속 개념괴 같이 부모 객체의 프로퍼티를 마치 지신의 것처럼 쓸 수 있는 것 같은 특정이 있다. 자바스크립트에서는 이 러한 부모 객체를 *프로토타입 객체* (짧게는 *프로토타입*)라고 부른다.
+
+
+**배열**
+
+1. 배열 리터럴
+```javascript
+var colorArr = ['orange', 'yellow', 'blue'];
+
+var emptyArray = [];
+
+emptyArray[0] = 100;
+emptyArray[3] ='eight';
+emptyArray[7] = true
+console.log(emptyArray.length);
+```
+
+2. length 프로퍼티
+배열내의 가장 큰 인덱스 1 더합 값<br />
+코드를 통한 명시적 변환 가능
+```javascript
+var colorsArray = [‘orange' , 'yellow', 'green'];
+
+var colorsObj = {
+    '0':'orange',
+    '1':'yellow',
+    '2':'green'
+}
+
+console.log(typeof colorsArray);
+console.log(typeof colorsObj);
+
+console.log(colorsArray.length);
+console.log(colorsObj.length);
+
+```
+
+**2개의 object 의 __proto__ 를 반드시 확인하자**
+
+**배열 프로프트 동적 생성**
+
+배열도 자바스크립트 객체이므로 인덱스 숫자 배열원소가 아닌 문자로도 동적으로 객체를 생성할 수 있다.
+```javascript
+var arr = [];
+arr.color = 'blue';
+arr['name] = 'number_array';
+```
+
+**배열의 프포퍼티 열거**
+
+for / in
+
+**배열 요소 삭제**
+
+1. delete  연산자를 이용해 삭제가 가능한다.
+```javascript
+var arr = ['zero', 'one', 'two', 'three'];
+delete arr[2];
+console.log(arr);
+console.log(arr.length);
+```
+
+2. delete  연산자는 해당 요소의 값을 undefined 으로 설정할 뿐 값을 완전히 삭제하지 않는다.<br / >
+   배열 소요를 완전히 삭제하기 위해서는 splice 배열 메소드를 이용한다.
+```javascript
+var arr = ['zero', 'one', 'two', 'three'];
+arr.splice(2, 1);
+console.log(arr);
+console.log(arr.length);
+```
+
+## Array() 생성자 함수
+
+1. 배열은 일반적으로 배열 리터럴로 생성하지만 결구 Array() 생성자 함수로 배열을 생성하는 과정을 단순화시킨 것이다.
+
+2. new 연산자 사용
+
+3. 인자의 갯수에 따라 동작이 다르다.
+
+**유사 객체 배열**
+```javascript
+var obj = {name:'foo', length:1};
+Array.prototype.push.apply(obj, ['bez']);
+```
+
+** 기본 타입과 표준 메서드
+
+1. toExponential()
+
+2. charAt()
+
+** +연산자 **
+1. 두 연산자 모두 숫자일 경우에만 숫자 연산이 일어나고 나머지는 모두 문자 연산이 일어난다.
+
+**typeof 연산자**
+1. typeof null 은 object 이다.
+
+2. 함수는 function 이다.
+
+
+**==(동등)연산자와 ===(일치)연산자**
+
+1. == 연산자는 비교하려는 피연산자의 타입이 다를 경우 타입변환을 거친다음 비교한다.
+
+2. === 연산자는 피연산자의 타입을 변경하지 않고 비교한다.
+
+```javascript
+1 == '1'
+1 === '1'
+```
+
+**!!연산자**
+
+1. 피연산자를 불린값으로 변경한다.
+
+
+#3장 끝
