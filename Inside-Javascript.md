@@ -1,5 +1,6 @@
 ## Inside Javascript
 
+
 Inside Javascript의 책을 이용하여 스터디한다.
 각 챕터별로의 내용을 정리한다.
 
