@@ -164,13 +164,13 @@ var objB = objA;
 ```javascript
 var a = 100;
 var b = 100;
-var objA = { va lue: 100 );
-var objB = { va lue: 100 );
+var objA = { value: 100 );
+var objB = { value: 100 );
 var objC = objB;
 
 console.log (a == b);//(출럭값) true
-consol e .log(objA == objB);//(출력값) false
-console .log (objB == objC );//(출력값) true
+console.log(objA == objB);//(출력값) false
+console.log (objB == objC );//(출력값) true
 ```
 
 **참조의 의한 호출방식**
