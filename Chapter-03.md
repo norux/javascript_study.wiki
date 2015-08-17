@@ -168,9 +168,9 @@ var objA = { value: 100 );
 var objB = { value: 100 );
 var objC = objB;
 
-console.log (a == b);//(출럭값) true
+console.log(a == b);//(출럭값) true
 console.log(objA == objB);//(출력값) false
-console.log (objB == objC );//(출력값) true
+console.log(objB == objC );//(출력값) true
 ```
 
 **참조의 의한 호출방식**
