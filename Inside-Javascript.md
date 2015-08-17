@@ -1,4 +1,7 @@
-## [Inside Javascript]()
+## Inside Javascript
+Inside Javascript의 책을 이용하여 스터디한다.
+각 챕터별로 내용을 정리한다.
+
 * [Chapter-01](https://github.com/kh1143/javascript_study/wiki/Chapter-01)
 * [Chapter-02](https://github.com/kh1143/javascript_study/wiki/Chapter-02)
 * [Chapter-03](https://github.com/kh1143/javascript_study/wiki/Chapter-03)
