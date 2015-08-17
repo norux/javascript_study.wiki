@@ -161,6 +161,17 @@ var objB = objA;
 **객체비교**
 
 1. == 연산자로 비교시 프로퍼티 비교가 아닌 참조비교를 한다.
+```javascript
+var a = 100;
+var b = 100;
+var objA = { va lue: 100 );
+var objB = { va lue: 100 );
+var objC = objB;
+
+console.log (a == b);//(출럭값) true
+consol e .log(objA == objB);//(출력값) false
+console .log (objB == objC );//(출력값) true
+```
 
 **참조의 의한 호출방식**
 
