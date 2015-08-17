@@ -1,5 +1,6 @@
 ## Inside Javascript
 
+<img src="https://github.com/kh1143/javascript_study/blob/master/images/inside_javascript.png" width="500px">
 
 Inside Javascript의 책을 이용하여 스터디한다.
 각 챕터별로의 내용을 정리한다.
