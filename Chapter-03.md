@@ -285,9 +285,15 @@ Array.prototype.push.apply(obj, ['bez']);
 
 2. === 연산자는 피연산자의 타입을 변경하지 않고 비교한다.
 
+예제)
 ```javascript
-1 == '1'
-1 === '1'
+0 == ""    //true
+0 == 0     //true
+0 == "0"   //true
+
+0 === ""    //false
+0 === 0     //true
+0 === "0"   //false
 ```
 
 **!!연산자**
