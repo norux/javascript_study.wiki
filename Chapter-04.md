@@ -73,7 +73,7 @@ console.log( plus( 5, 6) );    // (출력값) 11
 1. add는 함수 이름이 아닌, **함수 변수**이다.
 1. add는 함수의 참조값을 가지므로 변수 plus에도 그 값을 할당할 수 있다.
 
-![ch04-2 add와 plus 함수 변수는 두 개의 인자를 더하는 동일한 익명 함수를 참조한다.](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-2.png)
+![ch04-2](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-2.png)
 
 위 예제처럼 이름이 없는 함수를 **익명 함수**라 한다.
 반대로 함수 이름이 포함된 표현식을 **기명 함수 표현식**이라 한다.
@@ -102,7 +102,7 @@ var add = function add(x, y) {
 
 함수 이름과 함수 변수의 이름이 add로 같으므로, 함수 이름으로 호출되는 것처럼 보이지만 실제로는 add 함수 변수로 호출된 것이다.
 
-![ch04-3 add()함수 선언문의 실제 구조](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-3.png)
+![ch04-3](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-3.png)
 
 함수 표현식에서 함수이름은 선택사항이지만, 함수 이름을 사용하면 함수 내부에서 재귀호출이 가능하다.
 
@@ -119,4 +119,88 @@ console.log( factorialVar( 3 ) );    // (출력값) 6
 console.log( factorial( 3 ) );       // (출력값) undefined
 ```
 
-![ch04-4 팩토리얼값을 재귀적인 방식으로 구현한 함수 구조](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-4.png)
+![ch04-4](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-4.png)
+
+
+> **function statement와 function expression에서의 세미콜론**
+
+> 함수 선언문 방식으로 함수를 정의할 때는 세미콜론을 붙이지 않았지만, 함수 표현식 방식으로 함수를 정의할 때는 함수 끝에 세미콜론을 붙였다.
+
+> 이것은 하나의 관습으로, **일반적으로 자바스크립트 코드를 작성할 때 함수 선언문 방식으로 선언된 함수의 경우는 함수 끝에 세미콜론을 붙이지 않지만, 함수 표현식 방식의 경우에는 세미콜론을 붙이는 것을 권장한다.**
+
+> **즉시 실행 함수** 가 문제를 야기할 수 있다.
+```javascript
+var func = function() {
+    return 42;
+}     // 세미콜론 사용하지 않음
+(function()) {
+    console.log( "function called" );
+})();
+```
+이 함수를 호출하면, 의도와는 다르게 'number is not a function'이라는 에러가 발생한다.
+
+> 자바스크립트 파서가 func() 함수 정의에서 세미콜론을 사용하지 않아, return 42; 문장을 지나 func()함수 정의 끝에 있는 } 만으로 함수가 끝났다고 판단하지 않기 때문이다. 그리고 이후에 나타난 즉시 실행 함수를 보고 func()함수를 호출해 버린다. 때문에 func()의 리턴값인 42를 받고 마지막에 남겨진 ()를 받아 42(); 의 형태가 된다. 하지만 42는 숫자이므로 위와 같은 에러를 발생시킨다.
+
+> 따라서, 많은 자바스크립트 가이드에서는 함수 표현식 방식에서의 세미콜론 사용을 강력하게 권고한다.
+
+### 4.1.4 Function() 생성자 함수를 통한 함수 생성하기
+
+자바스크립트의 함수는 **Function()**이라는 기본 내장 생성자 함수로부터 생성된 **객체**라고 볼수 있다.
+리터럴로 선언한 자바스크립트의 함수 역시, 내부적으로는 Function() 생성자 함수로 함수가 생성된다고 볼 수 있다.
+
+> **Function() 생성자 함수로 함수를 생성하는 문법**
+
+> new Function( arg1, arg2, ..., argN, functionBody )
+
+> * arg1, arg2, ..., argN: 함수의 매개변수
+> * functionBody: 함수가 호출될 때 실행될 코드를 포함한 문자열
+
+```javascript
+// Function() 생성자 함수를 이용한 add() 함수 생성
+var add = new Function( 'x', 'y', 'return x + y' );
+console.log( add( 3, 4 ) );    // (출력값) 7
+```
+
+*참고: 생성자 함수로 함수를 생성하는 방법은 일반적으로 자주 사용되는 기법은 아니다.*
+
+
+### 4.1.5 함수 호이스팅
+세 가지 방식의 함수 생성방법에는 각각 동작 방식에 약간의 차이가 있다.
+자바스크립트의 Guru인 더글러스 크락포트는 함수 생성에 있어, 함수 표현식만을 사용할 것을 권한다.
+그 이유 중 하나가 **함수 호이스팅** 때문이다.
+
+```javascript
+// 함수 선언문 방식과 함수 호이스팅
+add( 2, 3 );    // 5
+
+// 함수 선언문 형태로 add() 함수 정의
+function add(x, y) {
+    return x + y;
+}
+
+add( 3, 4 );    // 7
+```
+
+1. add( 2, 3 )이 호출되는 시점에 add 함수는 정의되지 않은 상태이다. 하지만 호출하는 것이 가능하다. **함수 선언문 형태로 정의한 함수의 유효범위는 코드의 맨 처음부터 시작한다**는 것을 **함수 호이스팅** 이라고 부른다.
+
+```javascript
+// 함수 표현식 방식과 함수 호이스팅
+add( 2, 3 )    // uncaught type error
+
+// 함수 표현식 형태로 add() 함수 정의
+var add = function (x, y) {
+    return x + y;
+};
+
+add( 3, 4 );    // 7
+```
+
+1. 여기서는 add가 함수 표현식 형태로 정의되어 있어서 함수 호이스팅이 일어나지 않는다.
+
+이러한 함수 호이스팅은 함수를 선언하기 전에 반드시 선언해야 한다는 규칙을 무시하므로 코드 구조를 엉성하게 만들수 있다고 지적된다.
+함수 호이스팅의 원인은 자바스크립트가 **변수생성**, **초기화**의 작업이 분리되어 진행되기 때문으로 5장에서 다룬다.
+
+
+## 4.2 함수 객체: 함수도 객체다
+
+### 4.2.1 자바스크립트에서는 함수도 객체다
