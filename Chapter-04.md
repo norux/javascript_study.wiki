@@ -272,3 +272,25 @@ var foo = function(func) {
 }
 foo(function() {console.log('test');});
 ```
+
+#### 4.2.2.3 리턴값으로 활용
+```javascript
+var foo = function() {
+    return function() {
+        console.log('test');
+    }
+}
+
+var bar = foo();
+bar();
+```
+
+### 4.2.3 함수 객체의 기본 프로퍼티
+**함수는 객체이다**
+**함수는 일반 객체와 다르게 함수만의 표준 프로퍼티가 정의되어 있다.**
+1. length : 
+2. prototype 프로퍼티
+3. name : 함수 이름
+4. caller : 자신을 호출한 함수
+5. arguments : 인자값
+6. __proto__
