@@ -237,3 +237,38 @@ add( 3, 4 );    // 7
 [Top](#_top)
 <a name="ch04.2.1"/>
 ### 4.2.1 자바스크립트에서는 함수도 객체다
+```javascript
+function add(x, y) {
+    return x+y;
+}
+
+add.result = add(3,2); //5
+add.status='OK'        //OK
+```
+일반 객체처럼 result 와 status 프로퍼티를 추가하는게 가능하다.
+
+### 4.2.2 자바스크립트에서는 함수는 값으로 취급된다.
+1. 리터럴에 의해 생성
+2. 변수나 배열의 요소, 객체의 프로퍼티 등에 할당 가능
+3. 함수의 인자로 전달가능
+4. 함수의 리턴값으로 리턴 가능
+5. 동적 프로퍼티를 생성 및 할당 가능
+
+**일급객체란?**
+
+#### 4.2.2.1 변수나 프로퍼티의 값으로 할당
+```javascript
+var foo = 1000;
+var bar = function() = { return 100; };
+
+var obj = {};
+obj.baz = function() { return 200; };
+```
+
+#### 4.2.2.2 함수 인자로 전달
+```javascript
+var foo = function(func) {
+    func();
+}
+foo(function() {console.log('test');});
+```
