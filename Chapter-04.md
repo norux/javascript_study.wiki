@@ -288,9 +288,41 @@ bar();
 ### 4.2.3 함수 객체의 기본 프로퍼티
 **함수는 객체이다**
 **함수는 일반 객체와 다르게 함수만의 표준 프로퍼티가 정의되어 있다.**
-1. length : 
-2. prototype 프로퍼티
-3. name : 함수 이름
-4. caller : 자신을 호출한 함수
-5. arguments : 인자값
-6. __proto__
+
+####4.2.3.1. length
+함수가 정상적으로 실행될 때 기대되는 인자의 개수
+
+```javascript
+function func1(x){
+    return x;
+}
+
+function func2(x, y) {
+    return x + y;
+}
+
+console.log('func1.length - ' + func1.length ); // (출력값) func1.length - 1
+console.log('func2.length - ' + func2.length ); // (출럭값) func2.length - 2
+```
+####4.2.3.2. prototype 프로퍼티
+constructor 프로퍼티 하나만 있는 객체
+
+prototype 프로퍼티의 constructor 프로퍼티는 자신과 연결된 함수를 가리킨다.
+
+즉, 함수의 prototype 프로퍼티는 프로토타입 객체를 가리키고,
+프로토타입 객체의 constructor 프로퍼티는 함수 객체를 가리킨다.
+```javascript
+function func1(){
+    return true;
+}
+
+console.dir(func1.prototype.constructor); // (출력값) constructor : function func1()
+```
+####4.2.3.3.  그 외 기본 프로퍼티
+* name : 함수 이름
+
+* caller : 자신을 호출한 함수
+
+* arguments : 인자값
+
+* __proto__ : 부모 역할을 하는 프로토타입 객체
