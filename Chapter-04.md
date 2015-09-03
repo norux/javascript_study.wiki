@@ -318,6 +318,7 @@ function func1(){
 
 console.dir(func1.prototype.constructor); // (출력값) constructor : function func1()
 ```
+
 ####4.2.3.3.  그 외 기본 프로퍼티
 * name : 함수 이름
 
@@ -326,3 +327,91 @@ console.dir(func1.prototype.constructor); // (출력값) constructor : function 
 * arguments : 인자값
 
 * __proto__ : 부모 역할을 하는 프로토타입 객체
+
+
+## 4.3 함수의 다양한 형태
+
+
+### 4.3.1 콜백함수
+
+함수이름은 선택사항이다. (붙여도되고 안붙여도 됨)
+콜백함수는 익명함수의 대표적인 용도 중 하나이다.
+
+**대표적인 콜백함수의 사용 예**
+- 이벤트 핸들러 처리: 웹페이지 로드, 키보드 입력등의 DOM 이벤트가 발생할 경우 DOM이벤트에 해당하는 이벤트 핸들러를 실행시킨다.
+
+```javascript
+//window.onload 이벤트 핸들러 예제 코드
+<!DOCTYPE html>
+<html><body>
+  <script>
+    // 페이지 로드 시 호출될 콜백 함수
+    window.onload = function() {
+      alert('this is the callback function');
+    };
+  </script>
+</body></html>
+```
+- 위 예제코드는, 웹페이지가 로딩 될 때 경고창이 뜨게 된다.
+
+
+### 4.3.2 즉시 실행 함수
+
+함수를 정의함과 동시에 바로 실행하는 함수를 **즉시 실행 함수**라고 말한다.
+
+```javascript
+(function (name) {
+  console.log('This is the immediate function -> ' + name);
+})('foo');
+
+// 결과: This is the immediate function -> foo
+```
+
+* 이러한 즉시 실행 함수는, 같은 함수를 다시 호출할 수 없다.
+* 최초 한번의 실행만을 필요로하는 초기화 코드에 사용될 수 있다.
+
+jQuery와 같은 라이브러리, 프레임워크에서는 소스코드 전체가 즉시 실행함수로 감싸져 있다.
+```javascript
+// jQuery에서 사용된 즉시 실행 함수
+(function( window, undefined ) {
+...
+})( window );
+```
+
+이렇게 사용하는 이유는 **함수 유효 범위** 특성 때문이다. 
+
+기본적으로 자바스크립트는 변수를 선언할 경우, 전역 유효 범위를 가지게 된다. 함수 내에 선언된 변수들은 **함수 유효 범위**를 가진다.
+
+따라서, 라이브러리같이 범용적으로 사용 될 코드에서 전역 유효 범위의 변수를 지정하게 되면 문제가 있을 수 있기 때문에, 즉시 실행 함수내에 라이브러리 코드를 추가하여 라이브러리간 변수 이름 충돌 문제를 방지할 수 있다.
+
+> **유명 라이브러리의 즉시 실행 함수 패턴**
+```javascript
+// Underscroe 1.3.3 Library
+(function() {
+  var root = this;
+  var previousUnderscore = root._;
+  ....
+  var _ = function(obj) { return new wrapper( obj ); };
+  ....
+  root['_'] = _;
+  ...
+}).call( this );
+```
+
+> call 함수를 this 인자와 함께 사용되었다. 즉시 실행 내부의 전역 객체인 this에 바인딩 되고, 함수 내부에서 root라는 이름으로 사용된다.
+
+> ```javascript
+// Sugar 1.2 Library
+(function(){
+  ...
+  // Initialize
+  buildObject();
+  buildString();
+  buildFunction()
+  initializeClass(date);
+})();
+```
+
+> 특별한 인자 없이 즉시 실행 함수를 호출한다. sugar에서 제공하는 대부분의 함수는 Object.prototype이나 Function.prototype 등 기존에 있는 객체에 들어가므로, 특별히 네임스페이스를 정의하지 않았다.
+
+
