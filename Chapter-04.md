@@ -608,3 +608,125 @@ otherObject.sayName();
 위의 예제에서 보다시피 **this는 자신을 호출한 객체에 바인딩** 된다.
 
 #### 4.4.2.2 함수를 호출할 때 this 바인딩
+
+함수 내부에서 사용된 **this는 전역 객체에 바인딩**된다.
+브라우저에서 자바스크립트를 실행하는 경우, 전역객체는 **window 객체**가 된다.
+
+> **전역 객체란 무엇인가?? (브라우저, Node.js)**
+
+> 브라우저 환경에서 자바스크립트를 실행하는 경우, 전역객체는 **window 객체**가 된다. Node.js같은 자바스크립트 런타임 환경에서 전역객체는 **global 객체**가 된다.
+
+```javascript
+// 전역 객체와 전역 변수의 관계를 보여주는 예제 코드
+
+var foo = "I'm foo";  // 전역변수 선언
+
+console.log(foo);         //(출력) I'm foo
+console.log(window.foo);  //(출력) I'm foo
+```
+
+따라서 전역변수는 전역 객체(window)의 프로퍼티로도 접근 가능하다.
+
+```javascript
+// 함수를 호출할 때 this 바인딩을 보여주는 예제 코드
+
+var test = 'This is test';
+console.log(window.test);
+
+//sayFoo() 함수
+var sayFoo = function(){
+  console.log(this.test);   // sayFoo() 함수 호출 시 this는 전역 객체에 바인딩된다.
+}
+
+//출력결과
+//This is test
+//This is test
+```
+
+1. 우선 test라는 전역변수는 전역객체 window 프로퍼티로 접근이 가능하다.
+1. sayFoo()함수에서 this는 전역객체 window에 바인딩된다. 따라서 this.test 는 window.test를 의미한다.
+
+이같은 특성은 **내부함수를 호출했을 경우**에도 동일하다. 그래서, 내부함수에서 this를 사용할 때는 주의해야 한다.
+
+```javascript
+// 내부함수의 this 바인딩 동작을 보여주는 예제 코드
+
+// 전역변수 value 정의
+var value = 100;
+
+//myObject 객체 생성
+var myObject = {
+  value:1,
+  func1: function() {
+    this.value += 1;
+    console.log("func1() called. this.value : " + this.value);
+
+    //func2 내부함수
+    func2 = function() {
+      this.value += 1;
+      console.log("func2() called. this.value : " + this.value);
+
+      //func3 내부함수
+      func3 = function() {
+        this.value += 1;
+        console.log("func3() called. this.value : " + this.value);
+      }
+
+      func3();     //func3() 내부 함수 호출
+    }
+
+    func2();       //func2() 내부 함수 호출
+  }
+};
+myObject.func1();  //func1() 메서드 호출
+
+
+//출력결과
+func1() called - this.value : 2
+func2() called - this.value : 101
+func3() called - this.value : 102
+```
+
+출력결과를 보면, func2(), func3() 의 결과가 의도와는 다른 것을 볼 수 있다.
+myObject.func1() 을 호출하며 this는 myObject에 바인딩되었지만, 내부함수들의 this는 전역객체인 window에 매핑되었기 때문이다.
+그림으로 보면 다음과 같다.
+
+![ch04-17](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-17.png)
+
+![ch04-18](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-18.png)
+
+
+이런 현상은 다음 코드처럼 해결할 수 있다.
+
+```javascript
+//내부 함수의 this 바인딩 문제를 해결한 예제 코드
+
+var value = 100;
+
+var myObject = {
+  value: 1,
+  func1: function() {
+    var that = this;
+
+    this.value += 1;
+    console.log("func1() called. this.value : " + this.value);
+
+    func2 = function() {
+      that.value += 1;
+      console.log("func2() called. this.value : " + that.value);
+    
+      func3 = function() {
+        that.value += 1;
+        console.log("func3() called. this.value : " + that.value);
+      }
+      func3();
+    }
+    func2();
+  }
+};
+
+myObject.func1();
+```
+
+that은 this를 내부 함수에서 사용하기 위해 사용하는 관례적인 변수이다.
+
