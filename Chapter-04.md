@@ -415,3 +415,196 @@ jQuery와 같은 라이브러리, 프레임워크에서는 소스코드 전체�
 > 특별한 인자 없이 즉시 실행 함수를 호출한다. sugar에서 제공하는 대부분의 함수는 Object.prototype이나 Function.prototype 등 기존에 있는 객체에 들어가므로, 특별히 네임스페이스를 정의하지 않았다.
 
 
+### 4.3.3 내부 함수
+
+함수 코드 내부에 정의한 함수를 **내부 함수**라고 한다.
+**내부 함수**는, 클로저를 생성하거나 부모 함수 코드에서 외부의 접근을 막고 독립적인 헬퍼 함수를 구현하는 용도로 사용한다.
+
+```javascript
+//내부 함수 예제 코드
+
+//parent() 함수 정의
+function parent() {
+    var a = 100;
+    var b = 200;
+
+    // child() 내부 함수 정의
+    function child() {
+        var b = 300;
+        console.log( a );
+        console.log( b );
+    }
+    child();
+}
+parent();
+child();
+
+//출력결과
+//100
+//300
+//Uncaught ReferenceError: child is not defined
+```
+
+> 내부 함수에서는 자신을 둘러싼 부모 함수의 변수에 접근이 가능하다.
+
+> * child 내부함수에 변수 a개 선언되지 않았지만, parent() 함수의 변수 a에 접근 가능하다.
+
+> * 변수 b는 child() 함수에 선언되어 있으므로, child() 함수의 b를 참고했다.
+
+
+**자바스크립트의 스코프 체이닝**
+자세한 내용은 5장에서 설명한다. **내부 함수는 자신을 둘러싼 외부함수의 변수에 접근 가능하다**
+
+> 내부 함수는 일반적으로 자신이 정의된 부모 함수 내부에서만 호출이 가능하다.
+
+> * parent() 함수 외부에서 child()함수의 호출을 시도하지만 함수가 정의되지 않았다는 에러가 발생한다.
+
+
+**함수 스코프**
+함수 스코프 밖에서는 함수 스코프 안에 선언된 모든 변수나 함수에 접근이 불가능하다.
+함수 스코프 안의 선언된 내부 함수를 호출할 수 있는 방법이 있는데, 부모함수에서 내부함수를 외부로 리턴한다면 부모 함수 밖에서도 내부 함수를 호출하는 것이 가능하다.
+
+```javascript
+//함수 스코프 외부에서 내부 함수 호출하는 예제 코드
+
+function parent() {
+  var a = 100l
+  // child() 내부함수
+  var child = function() {
+    console.log( a );
+    }
+  
+  //child() 함수 반환
+  return child;
+}
+
+var inner = parent();
+inner();
+
+//출력결과
+//100
+```
+
+실행이 끝난 parent() 함수의 내부 변수인 a를 참조하여 100이 출력되었는데, 이처럼 사용되는 inner()같은 함수를 **클로저** 라고 한다.
+
+
+### 4.3.4 함수를 리턴하는 함수
+자바스크립트에서 함수도 일급 객체이므로, 함수 자체를 리턴할 수 있다.
+
+```javascript
+//자신을 재정의하는 함수 예제 코드
+
+//self() 함수
+var self = function () {
+  console.log('a');
+  return function() {
+    console.log('b');
+  }
+}
+self = self();  // a
+self();         // b
+```
+
+1. 처음에 self()가 호출될 때, a가 출력된다. 그리고 다시 return으로 새로운 함수를 저장한다.
+1. 두번째로, self()가 호출되면 b가 출력된다.
+
+
+## 4.4 함수 호출과 this
+
+c/c++과는 다르게 엄격한 문법호출을 하지 않아 함수 호출 자체가 자유롭다.
+
+### 4.4.1 arguments 객체
+
+c/c++과는 달리, 함수를 호출할 때 함수 형식에 맞춰 인자를 넘겨주지 않더라도 에러가 발생하지 않는다.
+
+```javascript
+function func(arg1, arg2) {
+  console.log(arg1, arg2);
+}
+
+func();       //(출력) undefined undefined
+func(1);      //(출력) 1 undefined
+func(1,2);    //(출력) 1 2
+func(1,2,3);  //(출력) 1 2
+```
+
+* 함수의 인자보다 적게 호출할 경우, undefined가 할당된다.
+* 인자보다 많이 호출할 경우, 초과된 인수는 무시된다.
+* 이렇게 넘겨준 인자들은 arguments 객체에 **유사 배열 객체** 형태로 저장되어 넘겨진다.
+
+```javascript
+//arguments 객체 예제 코드
+
+//add() 함수
+function add(a,b) {
+  //arguments 객체 출력
+  console.dir(arguments);
+  return a+b;
+}
+
+console.log(add(1));      //(출력) NaN
+console.log(add(1,2));    //(출력) 3
+console.log(add(1,2,3));  //(출력) 3
+```
+
+*console.dir(arguments) 크롬에서 출력되는 결과*
+![ch04-15](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-15.png)
+
+다시말하지만, arguemtnts는 객체이다. 배열이 아니다.
+유사 객체 배열에서 배열 메소드를 사용하는 방법은 4.4.2.4 call과 apply 메소드를 이용한 명시적인 this 바인딩에서 알아본다.
+
+```javascript
+//arguments 객체의 사용 예
+
+function sum() {
+  var resule = 0;
+
+  for(var i=0; i < arguemnts.length; i++){
+    result += arguments[i];
+  }
+  return result;
+}
+
+console.log(sum(1,2,3));              //(출력) 6
+console.log(sum(1,2,3,4,5,6,7,8,9));  //(출력) 45
+```
+
+### 4.4.2 호출 패턴과 this 바인딩
+
+자바스크립트에서 함수를 호출하면, **arguemnts 객체**와 **this 인자**가 암묵적으로 전달된다.
+함수가 호출되는 방식(호출방식)에 따라서 this가 다른 객체를 참조(**this바인딩**)하기 때문에 this를 이해하는 것이 어렵다.
+
+#### 4.4.2.1 객체의 메서드 호출할 때 this 바인딩
+
+메서드 내부 코드에서 사용된 this는 **해당 메서드를 호출한 객체로 바인딩**된다.
+
+```javascript
+//메서드 호출 사용 시 this 바인딩
+
+// myObject 객체 생성
+var myObject = {
+  name: 'foo',
+  sayName: function() {
+    console.log(this.name);
+  }
+};
+
+//otherObject 객체 생성
+var otherObject = {
+  name: 'bar'
+}
+
+// otherObject.sayName() 메서드
+otherObjet.sayName = myObject.sayName;
+
+myObject.sayName();
+otherObject.sayName();
+
+//출력결과
+//foo
+//bar
+```
+
+위의 예제에서 보다시피 **this는 자신을 호출한 객체에 바인딩** 된다.
+
+#### 4.4.2.2 함수를 호출할 때 this 바인딩
