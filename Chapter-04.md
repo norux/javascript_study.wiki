@@ -809,3 +809,228 @@ if( !( this instance arguments.callee ) )
 > arguments.callee가 바로 함수 이름을 나타내므로, 위의 코드와 아래의 코드는 같은 의미이다.
 
 #### 4.4.2.4 call과 apply 메서드를 이용한 명시적인 this 바인딩
+
+this를 특정 객체에 **명시적으로 바인딩** 시키는 방법도 있다.
+
+1. apply(thisArg, argArray)
+1. call(thisArg, arg1, arg2, arg3, ...)
+
+apply와 call 메서드는 기능은 같으나, 인자를 넘겨받는 것에서 차이가 있을 뿐이다.
+
+```javascript
+// apply와 call의 명시적 this 바인딩
+
+function Person(name, age, gender) {
+  this.name = name;
+  this.age = age;
+  this.gender = gender;
+}
+
+var foo = {};  // 빈객체
+
+Person.apply( foo, ['foo', 30, 'man'] );
+
+Person.call( foo, 'foo', 30, 'man' );
+```
+
+위의 코드는 this를 foo 객체에 명시적으로 바인딩하게 된다.
+
+> apply 메서드를 활용하여 arguments 객체를 배열로 변환하여 사용하기.
+
+> ```javascript
+function myFunction() {
+  var args = Array.prototype.slice.apply( arguments );
+  // Array.prototype.slice() 메서드를 호출 하되, 이때 this는 arguments 객체로 바인딩하라.
+}
+```
+
+### 4.4.3 함수 리턴
+
+#### 4.4.3.1 규칙 1) 일반 함수나 메서드는 리턴값을 지정하지 않을 경우, undefined 값이 리턴된다.
+
+#### 4.4.3.2 규칙 2) 생성자 함수에서 리턴값을 지정하지 않을 경우 생성된 객체가 리턴된다.
+
+생성자함수에서는 리턴값을 지정하지 않으면, this로 바인딩된 새로 생성된 객체가 리턴된다. 하지만 다음의 몇가지 예외사항이 있다.
+
+- 명시적으로 다른 객체를 리턴할 경우
+```javascript
+function Person(name, age, gender){
+  this.name = name;
+  this.age = age;
+  this.gender = gender;
+
+  //명시적으로 다른 객체를 리턴
+  return {name:'bar', age:20, gender: 'woman'};
+}
+var foo = new Person( 'foo', 30, 'man' );
+```
+
+이 경우, foo에는 bar, 20, woman 객체가 리턴된다.
+
+- 생성자 함수의 리턴값이 객체가 아닌 불린, 숫자, 문자열의 경우
+
+이 경우, 리턴값을 무시하고 this로 바인딩 된 객체가 리턴된다.
+
+
+## 4.5 프로토타입 체이닝
+
+### 4.5.1 프로토타입의 두 가지 의미
+
+- 자바스크립트에는 클래스 개념이 없다. 다만, 상속의 개념은 존재한다.
+- 상속의 개념의 부모 객체는 '프로토타입' 객체이다. 
+- 부모인 프로토타입 객체를 가리키는 참조 링크 형태의 숨겨진 프로퍼티가 **암묵적 프로토타입 링크**이다.
+- 암묵적 프로토타입 링크는 [[Prototype]] 프로퍼티에 저장되고, **[[Prototype]]링크**라고 불린다.
+
+**자바스크립트의 객체 생성 규칙**
+자바스크립트에서 모든 객체는 자신을 생성한 생성자 함수의 prototype 프로퍼티가 가리키는 프로토타입 객체를 자신의 부모객체로 설정하는 [[Prototype]]링크로 연결한다.
+
+```javascript
+// Person 생성자 함수
+function Person(name){
+  this.name = name;
+}
+
+// foo 객체 생성
+var foo = new Person('foo');
+```
+
+- Person() 생성자 함수는 prototype 프로퍼티로 자신과 링크된 프로토타입 객체를 가리킨다.
+- Person() 생성자 함수로 생성된 foo 객체는 Person() 함수의 프로토타입 객체를 [[Prototype]] 링크로 연결한다.
+
+![ch04-23](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-23.png)
+
+![ch04-24](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-24.png)
+
+
+### 4.5.2 객체 리터럴 방식으로 생성된 객체의 프로토타입 체이닝
+
+부모역할을 하는 프로토타입 객체의 프로퍼티에 접근하는 것을 가능하게 하는 것이 **프로토타입 체이닝** 이다.
+
+객체 리터럴로 생성한 모든 객체는 Object()라는 내장 생성자 함수로 생성된 것이다.
+따라서, Object()함수의 prototype 프로퍼티가 가리키는 Object.prototype 객체를 자신의 프로토타입 객체로 연결([[prototype]]링크)한다.
+
+### 4.5.3 생성자 함수로 생성된 객체의 프로토타입 체이닝
+
+객체 리터럴방식과 약간 다른 체이닝이 이루어지지만, 다음의 기본 원칙을 잘 지키고 있다.
+
+> 자바스크립트에서 모든 **객체**는 자신을 생성한 **생성자 함수**의 **prototype프로퍼티가 가리키는 객체**를 자신의 **프로토타입 객체(부모객체)**로 취급한다.
+
+Person() 생성자 함수의 prototype 프로퍼티가 가리키는 Person.prototype 객체가 있고. 이 객체 또한 Object.prototype을 [[Prototype]]링크로 가지고 있다.
+
+### 4.5.4 프로토타입 체이닝의 종점
+
+**Object.prototype** 객체가 결국 프로토타입 체이닝의 종점이다.
+
+
+### 4.5.5 기본 데이터 타입 확장
+
+* Number.prototype : 숫자를 사용하는 객체의 프로토타입
+* String.prototype : 문자열을 사용하는 객체의 프로토타입
+* Array.prototype  : 배열을 사용하는 객체의 프로토타입
+
+```javascript
+//String 기본타입에 메서드를 추가하여 사용할 수 있다.
+
+String.prototype.testMethod = function() {
+  console.log("This is the String.prototype.testMethod()");
+};
+
+var str = "This is test";
+str.testMethod();
+```
+
+### 4.5.6 프로토타입도 자바스크립트 객체다.
+
+프로토타입 객체도 자바스크립트의 객체이므로, 일반 객체처럼 프로퍼티를 추가/삭제하는 것이 가능하다.
+
+```javascript
+function Person(name) {
+  this.name = name;
+}
+
+var foo = new Person('foo');
+
+Person.prototype.sayHello = function(){
+  console.log("hello");
+}
+
+foo.sayHello();   // hello
+```
+
+### 4.5.7 프로토타입 메서드와 this 바인딩
+
+프로토타입 메서드 내부에서 this를 사용한다면, 어디에 바인딩 될 것인가??
+
+```javascript
+// 프로토타입 메서드와 this 바인딩
+
+function Person(name) {
+  this.name = name;
+}
+
+Person.prototype.getName = function() {
+  return this.name;
+};
+
+var foo = new Person('foo');
+
+console.log(foo.getName());   //(출력) foo
+
+// Person.prototype 객체에 name 프로퍼티 동적 추가
+Person.prototype.name = 'person';
+
+console.log(Person.prototype.getName());  //(출력) person
+```
+
+![ch04-31](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-31.png)
+
+
+### 4.5.8 디폴트 프로토타입은 다른 객체로 변경이 가능하다.
+
+객체지향의 상속을 구현하는 데 사용된다.
+
+```javascript
+function Person(name) {
+  this.name = name;
+}
+
+console.log(Person.prototype.constructor);      //(출력) Person(name)
+
+var foo = new Person('foo');
+console.log(foo.country);                       //(출력) undefined
+
+// 디폴트 프로토타입 객체 변경
+Person.prototype = {
+  country: 'Korea'
+};
+console.log( Person.prototype.constructor );    //(출력) Object();
+
+var bar = new Person('bar');
+console.log( foo.country );      //(출력) undefined
+console.log( bar.country );      //(출력) Korea
+console.log( foo.constructor );  //(출력) Person(name)
+console.log( bar.constructor );  //(출력) Object()
+```
+![ch04-32](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-32.png)
+
+
+### 4.5.9 객체의 프로퍼티 읽기나 메서드를 실행할 때만 프로토타입 체이닝이 동작한다.
+
+```javascript
+function Person(name){
+  this.name = name;
+}
+
+Person.prototype.country = 'Korea';
+
+var foo = new Person('foo');
+var bar = new Person('bar');
+console.log(foo.country);   //(출력) Korea
+console.log(bar.country);   //(출력) Korea
+foo.country = 'USA';
+
+console.log(foo.country);   //(출력) USA
+console.log(bar.country);   //(출력) Korea
+```
+
+![ch04-33](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-33.png)
