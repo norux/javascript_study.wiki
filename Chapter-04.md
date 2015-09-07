@@ -730,3 +730,84 @@ myObject.func1();
 
 that은 this를 내부 함수에서 사용하기 위해 사용하는 관례적인 변수이다.
 
+
+#### 4.4.2.3 생성자 함수를 호출할 때 this 바인딩
+
+생성자 함수: 기존 함수에 new 연산자를 붙여서 호출
+자바스크립트에서는 모든 함수를 생성자 함수로 사용할 수 있으므로, 생성자 함수로 정의하여 사용되는 함수의 경우 **함수이름의 첫 문자를 대문자로 쓰기**를 권장하고 있다.
+
+> **생성자 함수가 동작하는 방식**
+
+> 생성자함수가 호출될 때, 동작하는 방식은 약간 다르다. 다음과 같은 순서로 동작하게 된다.
+
+> 1. 빈 객체 생성 및 this 바인딩
+
+> 빈 객체가 생성되며, this로 바인딩 된다. 이 빈 객체는 **생성자 함수의 prototype 프로퍼티**가 가리키는 객체를 **자신의 프로토타입 객체**로 설정한다.
+
+> 1. this를 통한 프로퍼티 생성
+
+> 1. 생성된 객체 리턴
+
+> 리턴문이 동작하는 방식은 경우에 따라 다르다. 일반적으로 리턴문이 없는 경우, **this로 바인딩 된 새로 생성한 객체가 리턴**된다. 하지만 일반함수를 호출할 때, 리턴값이 명시되어 있지 않으면 undefined가 리턴된다. 4.4.3 함수 리턴에서 자세히 알아본다.
+
+```javascript
+//생성자 함수의 동작 방식
+
+//Person() 생성자 함수
+var Person = function( name );
+  // 함수 코드 실행 전
+  this.name = name;
+  // 함수 리턴
+}
+
+//foo 객체 생성
+var foo = new Person('foo');
+console.log( foo.name );     //(출력) foo
+```
+
+![ch04-20](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-20.png)
+
+**객체 리터럴 방식과 생성자 함수를 통한 객체 생성 방식의 차이**
+객체 리터럴:
+- 정해진 형식으로 밖에 만들 수 없음
+- 프로토타입 객체(__proto__ 프로퍼티)는 Object이다.
+
+생성자 함수:
+- 인자를 받아 여러개의 객체를 다른 형식으로 만들 수 있음
+- 프로토타입 객체(__proto__ 프로퍼티)는 생성자 함수의 prototype 프로퍼티가 된다. (위의 예제에서 Person)
+
+**생성자 함수를 new를 붙이지 않고 호출 할 경우**
+
+일반함수로 호출이된다.
+일반함수는, this의 바인딩 방식이 다르기 때문에 window 전역 객체에 바인딩 된다.
+
+```javascript
+//new를 붙이지 않고 생성자 함수 호출시의 오류
+
+var qux = Person('qux', 20, man);
+console.log( qux );          //(출력) undefined
+console.log(window.name);    //(출력) qux
+console.log(window.age);     //(출력) 20
+console.log(window.gender);  //(출력) man
+```
+
+> ** 강제로 인스턴스 생성하기 **
+
+> 생성자 함수를 일반 함수로 호출하는 실수를 피하려고 사용되는 패턴이 있다.
+
+> ```javascript
+function A(arg) {
+  if( !( this instance A ) )
+    return new A( arg );
+
+  this.value = arg ? arg : 0;
+}
+
+// 또는 다음과 같이 사용 한다.
+if( !( this instance arguments.callee ) )
+  ...
+```
+
+> arguments.callee가 바로 함수 이름을 나타내므로, 위의 코드와 아래의 코드는 같은 의미이다.
+
+#### 4.4.2.4 call과 apply 메서드를 이용한 명시적인 this 바인딩
