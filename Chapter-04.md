@@ -799,10 +799,8 @@ console.log(window.gender);  //(출력) man
 function A(arg) {
   if( !( this instance A ) )
     return new A( arg );
-
   this.value = arg ? arg : 0;
 }
-
 // 또는 다음과 같이 사용 한다.
 if( !( this instance arguments.callee ) )
   ...
