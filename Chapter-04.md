@@ -11,6 +11,38 @@
     - [4.1.5 함수 호이스팅](#ch04.1.5)
   - [4.2 함수 객체: 함수도 객체다](#ch04.2)
     - [4.2.1 자바스크립트에서는 함수도 객체다](#ch04.2.1)
+    - [4.2.2 자바스크립트에서 함수는 값으로 취급된다](#ch04.2.2)
+      - [4.2.2.1 변수나 프로퍼티의 값으로 할당](#ch04.2.2.1)
+      - [4.2.2.2 함수 인자로 전달](#ch04.2.2.2)
+      - [4.2.2.3 리턴값으로 활용](#ch04.2.2.3)
+    - [4.2.3 함수 객체의 기본 프로퍼티](#ch04.2.3)
+      - [4.2.3.1 length 프로퍼티](#ch04.2.3.1)
+      - [4.2.3.2 prototype 프로퍼티](#ch04.2.3.2)
+  - [4.3 함수의 다양한 형태](#ch04.3)
+    - [4.3.1 콜백 함수](#ch04.3.1)
+    - [4.3.2 즉시 실행 함수](#ch04.3.2)
+    - [4.3.3 내부 함수](#ch04.3.3)
+    - [4.3.4 함수를 리턴하는 함수](#ch04.3.4)
+  - [4.4 함수 호출과 this](#ch04.4)
+    - [4.4.1 arguments 객체](#ch04.4.1)
+    - [4.4.2 함수 호출 패턴과 this 바인딩](#ch04.4.2)
+      - [4.4.2.1](#ch04.4.2.1)
+      - [4.4.2.2](#ch04.4.2.2)
+      - [4.4.2.3](#ch04.4.2.3)
+      - [4.4.2.4](#ch04.4.2.4)
+    - [4.4.3](#ch04.4.3)
+      - [4.4.3.1](#ch04.4.3.1)
+      - [4.4.3.2](#ch04.4.3.2)
+  - [4.5](#ch04.5)
+    - [4.5.1](#ch04.5.1)
+    - [4.5.2](#ch04.5.2)
+    - [4.5.3](#ch04.5.3)
+    - [4.5.4](#ch04.5.4)
+    - [4.5.5](#ch04.5.5)
+    - [4.5.6](#ch04.5.6)
+    - [4.5.7](#ch04.5.7)
+    - [4.5.8](#ch04.5.8)
+    - [4.5.9](#ch04.5.9)
 
 
 <a name="ch04"/>
@@ -247,6 +279,9 @@ add.status='OK'        //OK
 ```
 일반 객체처럼 result 와 status 프로퍼티를 추가하는게 가능하다.
 
+
+[Top](#_top)
+<a name="ch04.2.2"/>
 ### 4.2.2 자바스크립트에서는 함수는 값으로 취급된다.
 1. 리터럴에 의해 생성
 2. 변수나 배열의 요소, 객체의 프로퍼티 등에 할당 가능
@@ -256,6 +291,8 @@ add.status='OK'        //OK
 
 **일급객체란?**
 
+[Top](#_top)
+<a name="ch04.2.2.1"/>
 #### 4.2.2.1 변수나 프로퍼티의 값으로 할당
 ```javascript
 var foo = 1000;
@@ -265,6 +302,9 @@ var obj = {};
 obj.baz = function() { return 200; };
 ```
 
+
+[Top](#_top)
+<a name="ch04.2.2.2"/>
 #### 4.2.2.2 함수 인자로 전달
 ```javascript
 var foo = function(func) {
@@ -273,6 +313,9 @@ var foo = function(func) {
 foo(function() {console.log('test');});
 ```
 
+
+[Top](#_top)
+<a name="ch04.2.2.3"/>
 #### 4.2.2.3 리턴값으로 활용
 ```javascript
 var foo = function() {
@@ -285,10 +328,15 @@ var bar = foo();
 bar();
 ```
 
+[Top](#_top)
+<a name="ch04.2.3"/>
 ### 4.2.3 함수 객체의 기본 프로퍼티
 **함수는 객체이다**
 **함수는 일반 객체와 다르게 함수만의 표준 프로퍼티가 정의되어 있다.**
 
+
+[Top](#_top)
+<a name="ch04.2.3.1"/>
 ####4.2.3.1. length
 함수가 정상적으로 실행될 때 기대되는 인자의 개수
 
@@ -304,6 +352,10 @@ function func2(x, y) {
 console.log('func1.length - ' + func1.length ); // (출력값) func1.length - 1
 console.log('func2.length - ' + func2.length ); // (출럭값) func2.length - 2
 ```
+
+
+[Top](#_top)
+<a name="ch04.2.3.2"/>
 ####4.2.3.2. prototype 프로퍼티
 constructor 프로퍼티 하나만 있는 객체
 
@@ -319,6 +371,9 @@ function func1(){
 console.dir(func1.prototype.constructor); // (출력값) constructor : function func1()
 ```
 
+
+[Top](#_top)
+<a name="ch04.2.3.3"/>
 ####4.2.3.3.  그 외 기본 프로퍼티
 * name : 함수 이름
 
@@ -329,9 +384,13 @@ console.dir(func1.prototype.constructor); // (출력값) constructor : function 
 * __proto__ : 부모 역할을 하는 프로토타입 객체
 
 
+[Top](#_top)
+<a name="ch04.3"/>
 ## 4.3 함수의 다양한 형태
 
 
+[Top](#_top)
+<a name="ch04.3.1"/>
 ### 4.3.1 콜백함수
 
 함수이름은 선택사항이다. (붙여도되고 안붙여도 됨)
@@ -355,6 +414,8 @@ console.dir(func1.prototype.constructor); // (출력값) constructor : function 
 - 위 예제코드는, 웹페이지가 로딩 될 때 경고창이 뜨게 된다.
 
 
+[Top](#_top)
+<a name="ch04.3.2"/>
 ### 4.3.2 즉시 실행 함수
 
 함수를 정의함과 동시에 바로 실행하는 함수를 **즉시 실행 함수**라고 말한다.
@@ -415,6 +476,8 @@ jQuery와 같은 라이브러리, 프레임워크에서는 소스코드 전체�
 > 특별한 인자 없이 즉시 실행 함수를 호출한다. sugar에서 제공하는 대부분의 함수는 Object.prototype이나 Function.prototype 등 기존에 있는 객체에 들어가므로, 특별히 네임스페이스를 정의하지 않았다.
 
 
+[Top](#_top)
+<a name="ch04.3.3"/>
 ### 4.3.3 내부 함수
 
 함수 코드 내부에 정의한 함수를 **내부 함수**라고 한다.
@@ -488,6 +551,8 @@ inner();
 실행이 끝난 parent() 함수의 내부 변수인 a를 참조하여 100이 출력되었는데, 이처럼 사용되는 inner()같은 함수를 **클로저** 라고 한다.
 
 
+[Top](#_top)
+<a name="ch04.3.4"/>
 ### 4.3.4 함수를 리턴하는 함수
 자바스크립트에서 함수도 일급 객체이므로, 함수 자체를 리턴할 수 있다.
 
@@ -509,10 +574,14 @@ self();         // b
 1. 두번째로, self()가 호출되면 b가 출력된다.
 
 
+[Top](#_top)
+<a name="ch04.4"/>
 ## 4.4 함수 호출과 this
 
 c/c++과는 다르게 엄격한 문법호출을 하지 않아 함수 호출 자체가 자유롭다.
 
+[Top](#_top)
+<a name="ch04.4.1"/>
 ### 4.4.1 arguments 객체
 
 c/c++과는 달리, 함수를 호출할 때 함수 형식에 맞춰 인자를 넘겨주지 않더라도 에러가 발생하지 않는다.
@@ -569,11 +638,15 @@ console.log(sum(1,2,3));              //(출력) 6
 console.log(sum(1,2,3,4,5,6,7,8,9));  //(출력) 45
 ```
 
+[Top](#_top)
+<a name="ch04.4.2"/>
 ### 4.4.2 호출 패턴과 this 바인딩
 
 자바스크립트에서 함수를 호출하면, **arguemnts 객체**와 **this 인자**가 암묵적으로 전달된다.
 함수가 호출되는 방식(호출방식)에 따라서 this가 다른 객체를 참조(**this바인딩**)하기 때문에 this를 이해하는 것이 어렵다.
 
+[Top](#_top)
+<a name="ch04.4.2.1"/>
 #### 4.4.2.1 객체의 메서드 호출할 때 this 바인딩
 
 메서드 내부 코드에서 사용된 this는 **해당 메서드를 호출한 객체로 바인딩**된다.
@@ -607,6 +680,8 @@ otherObject.sayName();
 
 위의 예제에서 보다시피 **this는 자신을 호출한 객체에 바인딩** 된다.
 
+[Top](#_top)
+<a name="ch04.4.2.2"/>
 #### 4.4.2.2 함수를 호출할 때 this 바인딩
 
 함수 내부에서 사용된 **this는 전역 객체에 바인딩**된다.
@@ -731,6 +806,8 @@ myObject.func1();
 that은 this를 내부 함수에서 사용하기 위해 사용하는 관례적인 변수이다.
 
 
+[Top](#_top)
+<a name="ch04.4.2.3"/>
 #### 4.4.2.3 생성자 함수를 호출할 때 this 바인딩
 
 생성자 함수: 기존 함수에 new 연산자를 붙여서 호출
@@ -808,6 +885,8 @@ if( !( this instance arguments.callee ) )
 
 > arguments.callee가 바로 함수 이름을 나타내므로, 위의 코드와 아래의 코드는 같은 의미이다.
 
+[Top](#_top)
+<a name="ch04.4.2.4"/>
 #### 4.4.2.4 call과 apply 메서드를 이용한 명시적인 this 바인딩
 
 this를 특정 객체에 **명시적으로 바인딩** 시키는 방법도 있다.
@@ -844,10 +923,16 @@ function myFunction() {
 }
 ```
 
+[Top](#_top)
+<a name="ch04.4.3"/>
 ### 4.4.3 함수 리턴
 
+[Top](#_top)
+<a name="ch04.4.3.1"/>
 #### 4.4.3.1 규칙 1) 일반 함수나 메서드는 리턴값을 지정하지 않을 경우, undefined 값이 리턴된다.
 
+[Top](#_top)
+<a name="ch04.4.3.2"/>
 #### 4.4.3.2 규칙 2) 생성자 함수에서 리턴값을 지정하지 않을 경우 생성된 객체가 리턴된다.
 
 생성자함수에서는 리턴값을 지정하지 않으면, this로 바인딩된 새로 생성된 객체가 리턴된다. 하지만 다음의 몇가지 예외사항이 있다.
@@ -871,9 +956,11 @@ var foo = new Person( 'foo', 30, 'man' );
 
 이 경우, 리턴값을 무시하고 this로 바인딩 된 객체가 리턴된다.
 
-
+[Top](#_top)
+<a name="ch04.5"/>
 ## 4.5 프로토타입 체이닝
 
+<a name="ch04.5.1"/>
 ### 4.5.1 프로토타입의 두 가지 의미
 
 - 자바스크립트에는 클래스 개념이 없다. 다만, 상속의 개념은 존재한다.
@@ -901,7 +988,8 @@ var foo = new Person('foo');
 
 ![ch04-24](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-24.png)
 
-
+[Top](#_top)
+<a name="ch04.5.2"/>
 ### 4.5.2 객체 리터럴 방식으로 생성된 객체의 프로토타입 체이닝
 
 부모역할을 하는 프로토타입 객체의 프로퍼티에 접근하는 것을 가능하게 하는 것이 **프로토타입 체이닝** 이다.
@@ -909,6 +997,8 @@ var foo = new Person('foo');
 객체 리터럴로 생성한 모든 객체는 Object()라는 내장 생성자 함수로 생성된 것이다.
 따라서, Object()함수의 prototype 프로퍼티가 가리키는 Object.prototype 객체를 자신의 프로토타입 객체로 연결([[prototype]]링크)한다.
 
+[Top](#_top)
+<a name="ch04.5.3"/>
 ### 4.5.3 생성자 함수로 생성된 객체의 프로토타입 체이닝
 
 객체 리터럴방식과 약간 다른 체이닝이 이루어지지만, 다음의 기본 원칙을 잘 지키고 있다.
@@ -917,11 +1007,14 @@ var foo = new Person('foo');
 
 Person() 생성자 함수의 prototype 프로퍼티가 가리키는 Person.prototype 객체가 있고. 이 객체 또한 Object.prototype을 [[Prototype]]링크로 가지고 있다.
 
+[Top](#_top)
+<a name="ch04.5.4"/>
 ### 4.5.4 프로토타입 체이닝의 종점
 
 **Object.prototype** 객체가 결국 프로토타입 체이닝의 종점이다.
 
-
+[Top](#_top)
+<a name="ch04.5.5"/>
 ### 4.5.5 기본 데이터 타입 확장
 
 * Number.prototype : 숫자를 사용하는 객체의 프로토타입
@@ -939,6 +1032,8 @@ var str = "This is test";
 str.testMethod();
 ```
 
+[Top](#_top)
+<a name="ch04.5.6"/>
 ### 4.5.6 프로토타입도 자바스크립트 객체다.
 
 프로토타입 객체도 자바스크립트의 객체이므로, 일반 객체처럼 프로퍼티를 추가/삭제하는 것이 가능하다.
@@ -957,6 +1052,8 @@ Person.prototype.sayHello = function(){
 foo.sayHello();   // hello
 ```
 
+[Top](#_top)
+<a name="ch04.5.7"/>
 ### 4.5.7 프로토타입 메서드와 this 바인딩
 
 프로토타입 메서드 내부에서 this를 사용한다면, 어디에 바인딩 될 것인가??
@@ -985,6 +1082,8 @@ console.log(Person.prototype.getName());  //(출력) person
 ![ch04-31](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-31.png)
 
 
+[Top](#_top)
+<a name="ch04.5.8"/>
 ### 4.5.8 디폴트 프로토타입은 다른 객체로 변경이 가능하다.
 
 객체지향의 상속을 구현하는 데 사용된다.
@@ -1014,6 +1113,8 @@ console.log( bar.constructor );  //(출력) Object()
 ![ch04-32](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-32.png)
 
 
+[Top](#_top)
+<a name="ch04.5.9"/>
 ### 4.5.9 객체의 프로퍼티 읽기나 메서드를 실행할 때만 프로토타입 체이닝이 동작한다.
 
 ```javascript
@@ -1034,3 +1135,4 @@ console.log(bar.country);   //(출력) Korea
 ```
 
 ![ch04-33](https://github.com/norux/javascript_study/blob/master/images/ch04/ch04-33.png)
+[Top](#_top)
