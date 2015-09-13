@@ -285,7 +285,7 @@ var bufAry = [
   '',
   ', I live in ',
   '',
-  ', I'm ',
+  ", I'm ",
   '',
   ' years old'
 ];
@@ -302,7 +302,7 @@ var getCompletedString = ( function() {
     '',
     ', I live in ',
     '',
-    ', I'm ',
+    ", I'm ",
     '',
     ' years old'
   ];
