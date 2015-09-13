@@ -237,3 +237,139 @@ exam1(2);
 **함수형 프로그래밍**에서 많이 활용된다. 7장에서 자세한 설명을 한다.
 
 #### 5.4.2.1 특정 함수에 사용자가 정의한 객체의 메서드 연결하기
+
+```javascript
+function HelloFunc( func ) {
+  this.greeting = "hello";
+}
+
+//HelloFunc 생성자 함수에 call 메서드 동적 생성
+HelloFunc.prototype.call = function( func ) {
+  func ? func(this.greeting) : this.func(this.greeting);
+}
+
+function saySomething( obj, methodName, name ) {
+  return ( function( greeting ) {
+    return obj[methodName]( greeting, name );
+  } );
+}
+
+// 생성자함수 newObj()
+function newObj( obj, name ) {
+  obj.func = saySomething( this, "who", name );
+  return obj;
+}
+
+// who 메서드 동적 생성
+newObj.prototype.who = function( greeting, name ) {
+  console.log( greeting + " " + name || "everyone" ) );
+}
+
+var objHello = new HelloFunc();
+
+var obj1 = new newObj( objHello, "zzoon" );
+obj1.call();
+
+//출력결과
+//hello zzoon
+```
+
+#### 5.4.2.2 함수의 캡슐화
+
+*I am XXX, I live in XXX, I'm XX years old*
+
+- XXX에는 사용자의 입력을 받아 위 문장을 만들기 위해서, 배열을 이용하여 만들 수 있다.
+```javascript
+var bufAry = [
+  'I am ',
+  '',
+  ', I live in ',
+  '',
+  ', I'm ',
+  '',
+  ' years old'
+];
+//이후 bufAry[1], bufAry[3], bufAry[5]에 사용자의 인풋을 넣음
+```
+
+위와 같은 코드는 bufAry가 전역변수이기 때문에, 외부에 노출되어 있다는 단점이 있다.
+이 코드를 클로저를 활용하여 바꾸면 다음과 같다.
+
+```javascript
+var getCompletedString = ( function() {
+  var bufAry = [
+    'I am ',
+    '',
+    ', I live in ',
+    '',
+    ', I'm ',
+    '',
+    ' years old'
+  ];
+
+  return ( function( name, city, age) {
+    bufAry[1] = name;
+    bufAry[3] = city;
+    bufAry[5] = age;
+  } );
+} )();
+
+var str = getCompletedString( "heebum", "seoul", 19 );
+```
+
+**Question:**  *실행 컨텍스트 그림 그려보기*
+
+#### 5.4.2.3 setTimeout()에 지정되는 함수의 사용자 정의
+setTimeout()함수: 함수를 인자로 넘겨주어 실행한다. 
+하지만, 함수에 인자를 함께 넘겨주지는 못한다. 인자를 넘겨주기 위해 클로저 함수를 이용한다.
+
+```javascript
+function callLater( obj, a, b) {
+  return (function(){
+    obj["sum"] = a + b;
+  });
+
+var sumObj = {
+  sum : 0
+}
+
+var func = callLater( sumObj, 1, 2 );
+setTimeout( func, 500);  //0.5초 후 func() 함수 (클로저) 실행
+```
+
+### 5.4.3 클로저를 활용할 때, 주의사항
+
+#### 5.4.3.1 클로저의 프로퍼티 값은 쓰기 가능하므로, 그 값이 여러번 호출 될 때 항상 변할수 있음에 유의해야 한다.
+
+#### 5.4.3.2 하나의 클로저가 여러 함수 객체의 스코프 체인에 들어가 있는 경우도 있다.
+
+```javascript
+function func() {
+  var x = 1;
+  return {
+    func1 : function(){ console.log( ++x ); }
+    func2 : function(){ console.log( ~x ); }
+  };
+}
+
+var exam = func();
+exam.func1();
+exam.func2();
+```
+
+#### 5.4.3.3 루프 안에서 클로저를 활용할 때는 주의하라
+
+```javascript
+function countSeconds( howMany ) {
+  for( var i = 1; i <= howMany; i++ ) {
+    setTimeout( function() { console.log( i ); }, i * 1000 );
+  }
+}
+
+countSeconds( 3 );
+```
+
+위의 예제는 1, 2, 3 을 1초 간격으로 출력하는 예제지만, 4, 4, 4 가 1초 간격으로 출력된다.
+setTimeout의 인자로 들어가는 익명함수는 자유변수 i를 참조하는데, 이 함수가 실행되는 시점은 countSeconds() 함수의 실행이 종료된 이후 이기 때문에 자유변수 i는 이미 4가 된 상태인 것이다.
+
+*HB's Guess: 비동기 프로그래밍으로 응용 할 수 있을 것 같음*
