@@ -281,13 +281,13 @@ obj1.call();
 - XXX에는 사용자의 입력을 받아 위 문장을 만들기 위해서, 배열을 이용하여 만들 수 있다.
 ```javascript
 var bufAry = [
-  'I am ',
-  '',
-  ', I live in ',
-  '',
+  "I am ",
+  "",
+  ", I live in ",
+  "",
   ", I'm ",
-  '',
-  ' years old'
+  "",
+  " years old"
 ];
 //이후 bufAry[1], bufAry[3], bufAry[5]에 사용자의 인풋을 넣음
 ```
@@ -298,13 +298,13 @@ var bufAry = [
 ```javascript
 var getCompletedString = ( function() {
   var bufAry = [
-    'I am ',
-    '',
-    ', I live in ',
-    '',
+    "I am ",
+    "",
+    ", I live in ",
+    "",
     ", I'm ",
-    '',
-    ' years old'
+    "",
+    " years old"
   ];
 
   return ( function( name, city, age) {
