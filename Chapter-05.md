@@ -194,3 +194,46 @@ var x = 1;
 
 
 ## 5.4 클로저
+
+```javascript
+function outerFunc(){
+  var x = 10;
+  var innerFunc() = function (){
+    console.log(x);
+  }
+  return innerFunc;
+}
+
+var inner = outerFunc();
+inner();   // 10
+```
+
+**Question:** *그림 그려보기*
+
+inner()가 실행될 때, 이미 outerFunc의 실행 컨텍스트는 종료된 후이다.
+하지만, innerFunc의 실행 컨텍스트의 스코프체인에는 outerFunc의 변수객체는 남아있게 된다. 이것이 **클로저라는 개념**이다.
+
+- **클로저:** 이미 생명 주기가 끝난 외부함수의 변수를 참조하는 함수
+- **자유변수:** 클로저로 참조되는 외부변수(즉, 위 예제에서는 x)
+
+```javascript
+function outerFunc(arg1, arg2) {
+  var local = 8;
+  function innerFunc(innerArg){
+    console.log((arg1 + arg2)/innerArg + local));
+  }
+  return innerFunc;
+}
+var exam1 = outerFunc(2, 4);
+exam1(2);
+}
+```
+**Question:**  *위 결과 예측해보기*
+
+
+### 5.4.2 클로저의 활용
+성능, 자원적인 면에서 약간 손해를 볼 수 있으므로 무차별적으로 사용해서는 안된다.
+
+**함수형 프로그래밍**에서 많이 활용된다. 7장에서 자세한 설명을 한다.
+
+#### 5.4.2.1 특정 함수에 사용자가 정의한 객체의 메서드 연결하기
