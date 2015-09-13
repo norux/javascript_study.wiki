@@ -183,15 +183,12 @@ printFunc(printValue);
 >```javascript
 foo();  //TypeError
 bar();  //실행됨
-
 var foo = function() {
   ...
 }
-
 function bar() {
   ...
 }
-
 var x = 1;
 ```
 
