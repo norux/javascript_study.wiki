@@ -121,5 +121,79 @@ C언어는 for, if문에서의 {} 블록 역시 스코프 유효범위에 들어
 각 함수는 [ [scope]] 프로퍼티로 자신이 생성된 EC의 스코프 체인을 참조한다.
 
 ### 5.3.1 전역 실행 컨텍스트의 스코프 체인
+```javascript
+var var1 = 1;
+var var2 = 2;
+```
 
 **Question:**  *전역 실행 컨텍스트 그림 그려보기*
+
+### 5.3.2 함수를 호출한 경우 생성되는 실행 컨텍스트의 스코프 체인
+
+```javascript
+var var1 = 1;
+var var2 = 2;
+function func(){
+  var var1 = 10;
+  var var2 = 20;
+}
+
+func();
+```
+**Question:**  *실행 컨텍스트 그림 그려보기*
+
+
+**스코프 체인 정리**
+- 각 함수 객체는 [ [scope]]프로퍼티로 현재 컨텍스트의 스코프 체인을 참조한다.
+- 새로운 EC가 생성되면, 현재 실행되는 함수 객체의 [ [scope]]프로퍼티를 복사하고 새롭게 생성된 변수객체를 해당 체인 제일 앞에 추가한다.
+- **스코프 체인 = 현재 실행 컨텍스트의 변수객체 + 상위 컨텍스트의 스코프 체인**
+
+```javascript
+var value = 10;
+
+function printValue() {
+  return value;
+}
+function printFunc(func) {
+  var value = 100;
+  console.log(func());
+}
+printFunc(printValue);
+```
+
+**Question:**  *위 함수의 결과는 어떻게 될까? 실행 컨텍스트 그림 그려보기*
+
+**hint. 각 함수가 실행될 때의 실행 컨텍스트가 무엇인지를 생각해야 한다.**
+
+
+> **with 키워드**
+
+> 자바스크립트에는 스코프체인을 사용자가 임의로 수정할 수 있는 with라는 키워드가 있다.
+
+> with는 eval과 함께, 사용하지 말아야 할 키워드이다. "Pure javascript evil.."
+
+> with 키워드는 특정 객체를 [ [scope]]리스트 최상단에 올리는 역할을 한다.
+
+.
+
+> **호이스팅**
+
+> 함수의 생성과정을 이해했다면, 함수의 호이스팅을 이해할 수 있을 것이다.
+
+>```javascript
+foo();  //TypeError
+bar();  //실행됨
+
+var foo = function() {
+  ...
+}
+
+function bar() {
+  ...
+}
+
+var x = 1;
+```
+
+
+## 5.4 클로저
