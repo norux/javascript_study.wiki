@@ -48,8 +48,7 @@ var him = new Person( "him" );
 ```
 
 * 모든 중복되는 함수들을 메모리에 올려놓고 사용하게 된다.
-
-<br>
+* 이를 해결하는 코드는 다음과 같다.
 
 ```javascript
 function Person( arg ) {
