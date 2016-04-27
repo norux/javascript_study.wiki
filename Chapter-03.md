@@ -48,7 +48,7 @@ var nullVar = null;
 
 ```javascript
 // str 문자열 생성
-var str = 'test’;
+var str = 'test';
 console.log(str[0], str[1], str[2], str[3]); // (출력값) test
 
 // 문자열의 첫 글자를 대문자로 변경? 
@@ -117,7 +117,7 @@ foo.major = 'test';
 foo.age = 30;
 
 // 대괄호 표기법을 사용해야 할 경우
-foo[full-name] = 'foo bar‘,
+foo[full-name] = 'foo bar',
 console.log(foo['full-name'] );
 console.log (foo.full-name);
 ```
