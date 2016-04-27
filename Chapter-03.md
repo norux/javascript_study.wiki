@@ -200,7 +200,7 @@ console.log(emptyArray.length);
 배열내의 가장 큰 인덱스 1 더합 값<br />
 코드를 통한 명시적 변환 가능
 ```javascript
-var colorsArray = [‘orange' , 'yellow', 'green'];
+var colorsArray = ['orange' , 'yellow', 'green'];
 
 var colorsObj = {
     '0':'orange',
@@ -224,7 +224,7 @@ console.log(colorsObj.length);
 ```javascript
 var arr = [];
 arr.color = 'blue';
-arr['name] = 'number_array';
+arr['name'] = 'number_array';
 ```
 
 **배열의 프포퍼티 열거**
